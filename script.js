@@ -239,6 +239,7 @@
     });
     hot.addEventListener("mouseenter", () => placeTip(hot));
     hot.addEventListener("focus", () => placeTip(hot));
+    hot.addEventListener("blur", () => hot.setAttribute("aria-expanded", "false"));
   });
   document.addEventListener("click", () => closeHots());
 
@@ -362,13 +363,55 @@
     body.style.overflow = open ? "hidden" : "";
   }
   if (burger && mobileNav) {
-    burger.addEventListener("click", () => setMenu(!mobileNav.classList.contains("open")));
+    burger.addEventListener("click", () => {
+      const open = !mobileNav.classList.contains("open");
+      setMenu(open);
+      if (open) {
+        const first = $("a", mobileNav);
+        // espera o menu ficar visível para poder receber o foco
+        setTimeout(() => first && first.focus(), 60);
+      }
+    });
     $$("a", mobileNav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
     window.addEventListener("keydown", (e) => {
+      const open = mobileNav.classList.contains("open");
       if (e.key === "Escape") {
-        if (mobileNav.classList.contains("open")) setMenu(false);
+        if (open) {
+          setMenu(false);
+          burger.focus();
+        }
         closeHots();
       }
+      // mantém o foco dentro do menu aberto (botão + links)
+      if (e.key === "Tab" && open) {
+        const items = [burger, ...$$("a", mobileNav)];
+        const i = items.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) {
+          e.preventDefault();
+          items[items.length - 1].focus();
+        } else if (!e.shiftKey && i === items.length - 1) {
+          e.preventDefault();
+          items[0].focus();
+        } else if (i === -1) {
+          e.preventDefault();
+          items[0].focus();
+        }
+      }
+    });
+    // se a tela crescer com o menu aberto, fecha
+    window.matchMedia("(min-width: 901px)").addEventListener("change", (m) => {
+      if (m.matches) setMenu(false);
+    });
+  }
+
+  /* ---------- botão para pausar a faixa animada ---------- */
+  const marqueeWrap = $("#marqueeWrap");
+  const marqueeToggle = $("#marqueeToggle");
+  if (marqueeWrap && marqueeToggle) {
+    marqueeToggle.addEventListener("click", () => {
+      const paused = marqueeWrap.classList.toggle("paused");
+      marqueeToggle.setAttribute("aria-pressed", String(paused));
+      marqueeToggle.setAttribute("aria-label", paused ? "Continuar a faixa animada" : "Pausar a faixa animada");
     });
   }
 
