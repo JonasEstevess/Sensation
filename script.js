@@ -275,6 +275,81 @@
     flavors.forEach((f) => flavorIO.observe(f));
   }
 
+  /* ---------- quiz: qual lata combina com o seu momento ---------- */
+  const PICKS = {
+    pluma: {
+      name: "Pluma",
+      feel: "Tranquilidade sem sono",
+      text: "Camomila e maracujá para desacelerar sem perder a presença.",
+      color: "var(--pluma)",
+      rgb: "#e8b23a",
+      img: "assets/img/lata-pluma.webp",
+      w: 347,
+      h: 623,
+    },
+    euforia: {
+      name: "Euforia",
+      feel: "Alegria e energia natural suave",
+      text: "Gengibre e frutas vermelhas para um empurrão de bom humor, sem pico nem queda.",
+      color: "var(--euforia)",
+      rgb: "#ef5c87",
+      img: "assets/img/lata-euforia.webp",
+      w: 272,
+      h: 597,
+    },
+    destino: {
+      name: "Destino",
+      feel: "Clareza mental e bom fluxo",
+      text: "Cúrcuma, alecrim e limão para os dias que pedem cabeça limpa.",
+      color: "var(--destino)",
+      textColor: "var(--destino-text)",
+      rgb: "#d93b2b",
+      img: "assets/img/lata-destino.webp",
+      w: 271,
+      h: 627,
+    },
+    harmonia: {
+      name: "Harmonia",
+      feel: "Bem-estar completo",
+      text: "Frutas vermelhas silvestres para corpo e mente na mesma sintonia.",
+      color: "var(--harmonia)",
+      rgb: "#c9e6c6",
+      img: "assets/img/lata-harmonia.webp",
+      w: 270,
+      h: 669,
+    },
+  };
+  const quizCard = $(".quiz-card");
+  const quizResult = $("#quizResult");
+  const quizStop = stops.find((s) => s.el.id === "escolha");
+  const quizStopDefault = quizStop ? quizStop.colors.map((c) => c.slice()) : null;
+  $$(".quiz-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.pick;
+      const pick = PICKS[key];
+      if (!pick) return;
+      $$(".quiz-opt").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      quizCard.style.setProperty("--c", pick.color);
+      quizResult.innerHTML = `
+        <div class="quiz-pick" style="--c:${pick.color};--c-text:${pick.textColor || pick.color}">
+          <img src="${pick.img}" width="${pick.w}" height="${pick.h}" alt="Lata Sensation ${pick.name}" />
+          <div>
+            <small>Sua sensação é</small>
+            <strong>${pick.name}</strong>
+            <p class="feel">${pick.feel}</p>
+            <p>${pick.text}</p>
+            <a class="text-link" href="#sabor-${key}">Ver detalhes da ${pick.name} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>`;
+      // o fundo da página acompanha a escolha
+      if (quizStop) {
+        const c = hexToRgb(pick.rgb);
+        quizStop.colors = [c, quizStopDefault[1], c.map((v) => v * 0.5)];
+        updateAmbient();
+      }
+    });
+  });
+
   /* ---------- menu do celular ---------- */
   const burger = $("#burgerBtn");
   const mobileNav = $("#mobileNav");
