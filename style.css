@@ -1436,6 +1436,83 @@ body.header-shown .flavor-tabs {
   transition: transform 0.2s linear;
 }
 
+/* ---------- perguntas frequentes ---------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 72px;
+  align-items: start;
+}
+.faq-head {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+.faq-head h2 {
+  font-size: clamp(38px, 4.6vw, 60px);
+  margin-bottom: 22px;
+}
+.faq-head p {
+  color: var(--muted);
+}
+.faq-head .text-link {
+  color: var(--bone);
+  margin-left: 6px;
+}
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+.faq-list summary {
+  position: relative;
+  display: block;
+  padding: 26px 56px 26px 0;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.3s ease;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::before,
+.faq-list summary::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
+}
+.faq-list summary::after {
+  transform: rotate(90deg);
+}
+.faq-list details[open] summary::after {
+  transform: rotate(0deg);
+}
+.faq-list summary:hover {
+  color: var(--lime);
+}
+.faq-list details p {
+  max-width: 600px;
+  padding: 0 0 26px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.faq-list details[open] p {
+  animation: fadeUp 0.45s var(--ease) both;
+}
+.inline-link {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- CTA ---------- */
 .cta {
   text-align: center;
@@ -1578,6 +1655,17 @@ body.header-shown .flavor-tabs {
   }
   .quiz-result {
     min-height: 260px;
+  }
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .faq-head {
+    position: static;
+  }
+  .faq-list summary {
+    font-size: 17px;
+    padding: 22px 48px 22px 0;
   }
   .marquee span {
     font-size: 19px;
