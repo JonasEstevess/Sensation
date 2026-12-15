@@ -262,6 +262,9 @@
       const s = document.getElementById(a.hash.slice(1));
       if (s) sectionIO.observe(s);
     });
+    // no topo da página nenhum item do menu fica marcado
+    const heroSection = $("#top");
+    if (heroSection) sectionIO.observe(heroSection);
 
     const flavorIO = new IntersectionObserver(
       (entries) => {
