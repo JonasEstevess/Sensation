@@ -342,6 +342,11 @@
             <a class="text-link" href="#sabor-${key}">Ver detalhes da ${pick.name} <span aria-hidden="true">→</span></a>
           </div>
         </div>`;
+      // no celular o resultado fica abaixo das opções: traz para a tela
+      const r = quizResult.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) {
+        quizResult.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
+      }
       // o fundo da página acompanha a escolha
       if (quizStop) {
         const c = hexToRgb(pick.rgb);
