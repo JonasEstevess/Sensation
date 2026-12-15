@@ -18,6 +18,8 @@
     <script defer src="script.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader-inner">
         <span class="logo-mask preloader-word"></span>
@@ -63,7 +65,7 @@
       <a class="btn btn-solid" href="#sensacoes">Ver sabores</a>
     </nav>
 
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
       <!-- HERO -->
       <section class="hero" id="top" data-ambient="#2e6bff,#aeea3c,#9b4dff">
         <div class="hero-word-parallax" id="heroWordParallax" aria-hidden="true">
@@ -306,7 +308,10 @@
       </section>
 
       <!-- MARQUEE -->
-      <div class="marquee-wrap">
+      <div class="marquee-wrap" id="marqueeWrap">
+        <button type="button" class="marquee-toggle" id="marqueeToggle" aria-pressed="false" aria-label="Pausar a faixa animada">
+          <span class="i-pause" aria-hidden="true"></span>
+        </button>
         <p class="sr-only">100% natural, ingredientes brasileiros, sem açúcar refinado, sem cafeína forte, sem álcool, gás leve.</p>
         <div class="marquee" aria-hidden="true">
           <div class="marquee-group">

@@ -106,6 +106,46 @@ button {
   border: 0;
 }
 
+/* ---------- acessibilidade ---------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2000;
+  padding: 12px 20px;
+  border-radius: 100px;
+  background: var(--lime);
+  color: var(--void);
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease);
+}
+.skip-link:focus {
+  transform: none;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.btn:focus-visible,
+.nav-cta:focus-visible,
+.quiz-opt:focus-visible,
+.flavor-tabs a:focus-visible,
+.to-top:focus-visible {
+  outline-offset: 3px;
+  border-radius: 100px;
+}
+.quiz-opt:focus-visible {
+  border-radius: 18px;
+}
+main:focus {
+  outline: none;
+}
+
 /* logo usado como máscara: herda a cor do fundo */
 .logo-mask {
   display: block;
@@ -883,6 +923,7 @@ section {
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 .hot:hover .tip,
+.hot:focus-visible .tip,
 .hot[aria-expanded="true"] .tip {
   opacity: 1;
   visibility: visible;
@@ -1182,6 +1223,9 @@ body.header-shown .flavor-tabs {
   border-color: var(--c);
   color: var(--void);
 }
+.quiz-opt[data-pick="destino"][aria-pressed="true"] {
+  color: #fff;
+}
 .quiz-opt[aria-pressed="true"]::before {
   background: var(--void);
   box-shadow: none;
@@ -1301,10 +1345,10 @@ body.header-shown .flavor-tabs {
   padding: 30px 0;
   overflow: hidden;
   background: rgba(19, 19, 22, 0.85);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .marquee {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   display: flex;
   width: max-content;
   animation: marquee 36s linear infinite;
@@ -1337,6 +1381,45 @@ body.header-shown .flavor-tabs {
   border-radius: 50%;
   background: var(--lime);
   margin-left: 64px;
+}
+.marquee-wrap.paused .marquee {
+  animation-play-state: paused;
+}
+.marquee-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--ink);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+.marquee-toggle:hover,
+.marquee-toggle:focus-visible {
+  opacity: 1;
+  border-radius: 50%;
+}
+.i-pause {
+  width: 10px;
+  height: 12px;
+  border-left: 3px solid var(--bone);
+  border-right: 3px solid var(--bone);
+}
+.marquee-toggle[aria-pressed="true"] .i-pause {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--bone);
 }
 @keyframes marquee {
   to {
@@ -1843,5 +1926,60 @@ body.header-shown .flavor-tabs {
   }
   .marquee span::after {
     margin-left: 32px;
+  }
+}
+
+/* ---------- menos movimento ----------
+   Para quem pediu ao sistema menos animação: some o que se move sozinho,
+   ficam só trocas de cor e opacidade. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-group + .marquee-group,
+  .marquee-toggle {
+    display: none;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+  }
+  .js .hero-word,
+  .js .hero-word-shadow {
+    opacity: 0.96;
+  }
+  .js .hero-word-shadow {
+    opacity: 0.55;
+  }
+  .btn,
+  .fan-can,
+  .pillar,
+  .quiz-opt,
+  .hero-word-wrap,
+  .flavor-halo {
+    transition-property: opacity, color, background-color, border-color, box-shadow;
+  }
+  .btn:hover,
+  .pillar:hover,
+  .quiz-opt:hover {
+    transform: none;
   }
 }
