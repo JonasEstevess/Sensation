@@ -89,6 +89,33 @@ Os testes usam o executor de testes que já vem no Node (`node --test`), sem ins
 - **Redes sociais:** não coloquei links de Instagram e afins porque não sei se existem perfis reais.
 - **Publicar:** nada vai para a `main` (que publica na Vercel) sem a sua aprovação.
 
-## Resultado
+## Resultado (15/12/2026)
 
-A seção "Resultado" no fim deste arquivo é preenchida depois dos testes.
+### Antes e depois
+
+| | Antes | Depois |
+|---|---|---|
+| Tamanho do `index.html` | 2,5 MB | 30 KB |
+| Peso total de imagens | ≈ 2,2 MB (PNG/JPG, uma repetida) | ≈ 450 KB (WebP, carregamento preguiçoso) |
+| Tela de abertura | no mínimo 4 s | some quando a página carrega (0,7 s a 2,5 s) e só aparece na 1ª visita |
+| Primeira tela | só o logo | logo, título, texto e dois botões |
+| Gradiente com a rolagem | só na seção de sabores | na página inteira, com uma cor por seção e por lata |
+| Cartões de sabor | nome, frase e 3 etiquetas | + ingredientes, momento ideal, notas e seletor fixo de sabores |
+| Novas seções | — | números da marca, quiz "Como você quer se sentir?", perguntas frequentes, rodapé completo |
+| Acessibilidade | sem foco visível, tooltips inacessíveis | pular para o conteúdo, foco visível, tooltips como botões, menu com foco preso, pausa da faixa, "menos movimento", contraste ≥ 4,5:1 |
+| SEO | só `<title>` | description, canônico, Open Graph, Twitter Card, favicon, manifest, JSON-LD, robots, sitemap |
+| Testes | nenhum | 11 checagens com `npm test` |
+
+### O que foi testado
+
+- `npm test`: 11 de 11 passando.
+- Navegador em **1366×768**: hero cabe na tela, fundo muda por seção e por lata, quiz, perguntas, rodapé, link "pular para o conteúdo" com Tab. Sem erros nem avisos no console. Todas as imagens carregam, sem rolagem lateral.
+- Navegador em **375×812**: sem rolagem lateral (corrigido um bug em que a página ficava com 435 px), menu abre, o foco vai para o primeiro link e o Esc fecha e devolve o foco ao botão. Latas em leque cabem, o quiz rola até o resultado e os balões de explicação ficam dentro da tela.
+- Contraste calculado para todas as cores de texto sobre o fundo escuro.
+
+### O que não foi testado
+
+- Celular de verdade (iPhone/Android): só emulação no navegador.
+- Leitor de tela de verdade (NVDA/VoiceOver): a estrutura foi revisada no código e na árvore de acessibilidade.
+- Modo "reduzir movimento" do sistema: as regras estão no CSS, mas não deu para ligar a preferência no navegador de teste.
+- A prévia do link no WhatsApp ou no LinkedIn: só funciona depois de publicar.
