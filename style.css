@@ -145,6 +145,11 @@ button {
 main:focus {
   outline: none;
 }
+/* nada (tooltips fechados, faixa animada) pode alargar a página no celular */
+main,
+.site-footer {
+  overflow-x: clip;
+}
 
 /* logo usado como máscara: herda a cor do fundo */
 .logo-mask {
@@ -401,7 +406,7 @@ nav.links a[aria-current="true"]::after {
   position: fixed;
   inset: 0;
   z-index: 210;
-  background: rgba(10, 10, 11, 0.97);
+  background: var(--void);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1857,8 +1862,14 @@ body.header-shown .flavor-tabs {
     height: 330px;
   }
   .fan-can {
-    height: 62%;
-    bottom: 40px;
+    height: 56%;
+    bottom: 44px;
+  }
+  .fan-1 {
+    --x: -86%;
+  }
+  .fan-4 {
+    --x: 86%;
   }
   .flavor-tabs {
     gap: 2px;
