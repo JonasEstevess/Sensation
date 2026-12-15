@@ -4,34 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sensation — A sensação boa que você merece</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="assets/img/logo-sensation.webp" type="image/webp" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
   </head>
   <body>
-    <div class="preloader" id="preloader">
+    <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader-inner">
-        <span class="preloader-word" role="img" aria-label="Sensation"></span>
-        <div class="preloader-bar">
-          <div class="preloader-fill" id="preloaderFill"></div>
-        </div>
-        <span class="preloader-text">loading your sensation</span>
+        <span class="logo-mask preloader-word"></span>
+        <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
       </div>
     </div>
 
-    <div class="grain"></div>
+    <div class="ambient" id="ambient" aria-hidden="true">
+      <span class="ambient-blob b1"></span>
+      <span class="ambient-blob b2"></span>
+      <span class="ambient-blob b3"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
 
-    <header id="siteHeader">
-      <a class="brandmark" href="#top"
-        ><span class="logo-mask" role="img" aria-label="Sensation"></span
-      ></a>
-      <nav class="links">
-        <a href="#projeto">O Projeto</a>
+    <header class="site-header" id="siteHeader">
+      <a class="brandmark" href="#top" aria-label="Sensation, voltar ao início">
+        <span class="logo-mask" aria-hidden="true"></span>
+      </a>
+      <nav class="links" aria-label="Principal">
+        <a href="#projeto">O projeto</a>
         <a href="#sensacoes">Sensações</a>
         <a href="#missao">Missão</a>
         <a href="#contato">Contato</a>
@@ -40,177 +46,120 @@
       <button
         class="burger"
         id="burgerBtn"
+        type="button"
         aria-label="Abrir menu"
         aria-expanded="false"
+        aria-controls="mobileNav"
       >
         <span></span><span></span><span></span>
       </button>
     </header>
 
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#projeto">O Projeto</a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu do celular">
+      <a href="#projeto">O projeto</a>
       <a href="#sensacoes">Sensações</a>
       <a href="#missao">Missão</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-solid" href="#sensacoes">Ver sabores</a>
-    </div>
+    </nav>
 
-    <main>
+    <main id="conteudo">
       <!-- HERO -->
-      <section class="hero-cover" id="top">
-        <div class="hero-glow"></div>
-        <div class="hero-vignette"></div>
-        <div class="hero-word-parallax" id="heroWordParallax">
+      <section class="hero" id="top" data-ambient="#2e6bff,#aeea3c,#9b4dff">
+        <div class="hero-word-parallax" id="heroWordParallax" aria-hidden="true">
           <div class="hero-word-idle">
             <div class="hero-word-wrap" id="heroWordWrap">
-              <div class="hero-word-shadow" aria-hidden="true"></div>
-              <div class="hero-word" role="img" aria-label="Sensation"></div>
+              <div class="hero-word-shadow"></div>
+              <div class="hero-word"></div>
             </div>
           </div>
         </div>
 
-        <div class="scroll-cue">
-          <span>role para descobrir</span><span class="line"></span>
+        <div class="hero-content">
+          <p class="hero-tag reveal"><span class="dot" aria-hidden="true"></span>Bebida funcional · 100% natural</p>
+          <h1 class="hero-title reveal">
+            <span class="sr-only">Sensation: </span>A sensação boa que <span class="accent">você merece</span>
+          </h1>
+          <p class="hero-sub reveal">
+            Bebidas funcionais com ingredientes brasileiros para despertar calma,
+            energia, foco ou equilíbrio. Sem açúcar refinado, sem cafeína forte, sem álcool.
+          </p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-solid" href="#sensacoes">Escolher minha sensação <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#projeto">Conhecer o projeto</a>
+          </div>
         </div>
+
+        <a class="scroll-cue" href="#projeto" aria-label="Rolar para o projeto">
+          <span aria-hidden="true">role para descobrir</span><span class="line" aria-hidden="true"></span>
+        </a>
       </section>
 
-      <section class="hero-content">
-        <div class="hero-tag reveal">
-          <span class="dot"></span>Bebida funcional · 100% natural
-        </div>
-
-        <h1 class="hero-title reveal">
-          A sensação boa que <span class="accent">você merece</span>
-        </h1>
-        <p class="hero-sub reveal">
-          Bebidas funcionais 100% naturais, feitas com ingredientes brasileiros
-          para despertar foco, energia, calma ou equilíbrio — sem açúcar
-          refinado, sem cafeína forte, sem álcool.
-        </p>
-
-        <div class="hero-ctas reveal">
-          <a class="btn btn-solid" href="#sensacoes">Escolher minha sensação</a>
-          <a class="btn btn-ghost" href="#projeto">Conhecer o projeto</a>
-        </div>
-      </section>
-
-      <!-- O QUE É -->
-      <section id="projeto">
-        <div class="spotlight" id="projetoSpotlight"></div>
+      <!-- O PROJETO -->
+      <section id="projeto" class="projeto" data-ambient="#2e6bff,#9b4dff,#1c1c20">
         <div class="wrap split">
           <div class="reveal">
-            <div class="eyebrow" style="--accent-color: var(--cobalt)">
-              O que é o projeto
-            </div>
+            <p class="eyebrow eyebrow--cobalt">O que é o projeto</p>
             <h2>Bem-estar que cabe<br />na palma da mão.</h2>
             <p>
               A Sensation é uma marca de bebidas funcionais naturais criada para
-              o físico e a cabeça funcionarem juntos.
-              <span
-                class="hot"
-                data-tip="Camomila, maracujá, gengibre, cúrcuma, alecrim e frutas nativas do nosso próprio bioma."
-                >Ingredientes brasileiros</span
-              >, baixo teor de açúcar e
-              <span
-                class="hot"
-                data-tip="Uma carbonatação suave, pensada pra não pesar depois do primeiro gole."
-                >gás leve</span
-              >
-              dão forma a sabores inspirados na nossa própria
-              <span
-                class="hot"
-                data-tip="Do cerrado à mata atlântica — cada lata carrega um pedaço do Brasil."
-                >biodiversidade</span
-              >
-              — uma alternativa de verdade aos energéticos e refrigerantes de
-              sempre.
+              o corpo e a cabeça funcionarem juntos.
+              <span class="nw"><button type="button" class="hot" aria-expanded="false" aria-describedby="tip-ingredientes">Ingredientes brasileiros<span class="tip" role="tooltip" id="tip-ingredientes">Camomila, maracujá, gengibre, cúrcuma, alecrim e frutas nativas do nosso próprio bioma.</span></button>,</span>
+              baixo teor de açúcar e
+              <button type="button" class="hot" aria-expanded="false" aria-describedby="tip-gas">gás leve<span class="tip" role="tooltip" id="tip-gas">Uma carbonatação suave, pensada para não pesar depois do primeiro gole.</span></button>
+              dão forma a sabores inspirados na nossa
+              <span class="nw"><button type="button" class="hot" aria-expanded="false" aria-describedby="tip-bio">biodiversidade<span class="tip" role="tooltip" id="tip-bio">Do cerrado à mata atlântica: cada lata carrega um pedaço do Brasil.</span></button>.</span>
+              Uma alternativa de verdade aos energéticos e refrigerantes de sempre.
             </p>
-            <p style="margin-top: 18px">
+            <p>
               Cada lata carrega uma
-              <span
-                class="hot"
-                data-tip="Pluma, Euforia, Destino ou Harmonia — cada uma pensada para um estado de espírito."
-                >sensação específica</span
-              >. Você escolhe qual quer sentir hoje.
+              <span class="nw"><button type="button" class="hot" aria-expanded="false" aria-describedby="tip-sensacao">sensação específica<span class="tip" role="tooltip" id="tip-sensacao">Pluma, Euforia, Destino ou Harmonia: cada uma pensada para um estado de espírito.</span></button>.</span>
+              Você escolhe qual quer sentir hoje.
             </p>
           </div>
-          <div class="figure-card reveal">
-            <div class="blob"></div>
-            <img
-              src="assets/img/lata-harmonia.webp" width="270" height="669" loading="lazy" decoding="async"
-              alt="Lata Sensation Harmonia"
-            />
+
+          <div class="can-fan reveal" aria-label="As quatro latas Sensation" role="img">
+            <img class="fan-can fan-1" src="assets/img/lata-pluma.webp" width="347" height="623" alt="" loading="lazy" decoding="async" />
+            <img class="fan-can fan-2" src="assets/img/lata-euforia.webp" width="272" height="597" alt="" loading="lazy" decoding="async" />
+            <img class="fan-can fan-3" src="assets/img/lata-destino.webp" width="271" height="627" alt="" loading="lazy" decoding="async" />
+            <img class="fan-can fan-4" src="assets/img/lata-harmonia.webp" width="270" height="669" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
+
+        <ul class="wrap stats" aria-label="A Sensation em números">
+          <li class="stat reveal"><strong data-count="100">100%</strong><span>ingredientes naturais</span></li>
+          <li class="stat reveal"><strong data-count="4">4</strong><span>sensações diferentes</span></li>
+          <li class="stat reveal"><strong data-count="350">350&nbsp;ml</strong><span>em cada lata</span></li>
+          <li class="stat reveal"><strong data-count="0">0</strong><span>álcool, sempre</span></li>
+        </ul>
       </section>
 
       <!-- ORIGEM -->
-      <section class="origin">
-        <div class="spotlight" id="originSpotlight"></div>
+      <section class="origin" id="origem" data-ambient="#9b4dff,#2e6bff,#aeea3c">
         <div class="wrap">
-          <div
-            class="eyebrow"
-            style="--accent-color: var(--lime); justify-content: center"
-          >
-            Como surgiu
-          </div>
+          <p class="eyebrow eyebrow--lime eyebrow--center">Como surgiu</p>
           <p class="quote reveal">
             A rotina é corrida e o mercado está cheio de
-            <span
-              class="hot"
-              data-tip="O vilão disfarçado de energia rápida — e a queda logo depois."
-              >açúcar</span
-            >
+            <button type="button" class="hot" aria-expanded="false" aria-describedby="tip-acucar">açúcar<span class="tip" role="tooltip" id="tip-acucar">O vilão disfarçado de energia rápida, com a queda logo depois.</span></button>
             e
-            <span
-              class="c hot"
-              data-tip="Picos de estímulo que viram ansiedade e insônia à noite."
-              >cafeína</span
-            >
-            disfarçados de solução. A Sensation nasceu para propor outro
-            caminho: uma bebida que entrega
-            <span
-              class="v hot"
-              data-tip="Menos tensão, mais presença no momento — sem apagar."
-              >relaxamento</span
-            >,
-            <span
-              class="hot"
-              data-tip="Clareza mental e decisão rápida, sem estimulante pesado."
-              >foco</span
-            >,
-            <span
-              class="hot"
-              data-tip="Corpo e mente na mesma sintonia, o dia inteiro."
-              >equilíbrio</span
-            >
+            <button type="button" class="hot hot--cobalt" aria-expanded="false" aria-describedby="tip-cafeina">cafeína<span class="tip" role="tooltip" id="tip-cafeina">Picos de estímulo que viram ansiedade e insônia à noite.</span></button>
+            disfarçados de solução. A Sensation nasceu para propor outro caminho:
+            uma bebida que entrega
+            <span class="nw"><button type="button" class="hot hot--violet" aria-expanded="false" aria-describedby="tip-relax">relaxamento<span class="tip" role="tooltip" id="tip-relax">Menos tensão, mais presença no momento, sem apagar.</span></button>,</span>
+            <span class="nw"><button type="button" class="hot" aria-expanded="false" aria-describedby="tip-foco">foco<span class="tip" role="tooltip" id="tip-foco">Clareza mental e decisão rápida, sem estimulante pesado.</span></button>,</span>
+            <button type="button" class="hot" aria-expanded="false" aria-describedby="tip-equilibrio">equilíbrio<span class="tip" role="tooltip" id="tip-equilibrio">Corpo e mente na mesma sintonia, o dia inteiro.</span></button>
             e
-            <span
-              class="hot"
-              data-tip="Uma leveza que aparece de forma natural, sem esforço."
-              >bom humor</span
-            >
-            — de forma 100% natural.
+            <span class="nw"><button type="button" class="hot" aria-expanded="false" aria-describedby="tip-humor">bom humor<span class="tip" role="tooltip" id="tip-humor">Uma leveza que aparece de forma natural, sem esforço.</span></button>.</span>
+            De forma 100% natural.
           </p>
         </div>
       </section>
 
-      <!-- SENSAÇÕES / FLAVORS -->
-      <section id="sensacoes">
-        <div class="flavor-bg" aria-hidden="true">
-          <div class="flavor-bg-layer" data-flavor="pluma"></div>
-          <div class="flavor-bg-layer" data-flavor="euforia"></div>
-          <div class="flavor-bg-layer" data-flavor="destino"></div>
-          <div class="flavor-bg-layer" data-flavor="harmonia"></div>
-        </div>
+      <!-- SENSAÇÕES -->
+      <section id="sensacoes" class="flavors" data-ambient="#9b4dff,#e8b23a,#ef5c87">
         <div class="wrap">
           <div class="flavors-head reveal">
-            <div
-              class="eyebrow"
-              style="--accent-color: var(--violet); justify-content: center"
-            >
-              A linha completa
-            </div>
+            <p class="eyebrow eyebrow--violet eyebrow--center">A linha completa</p>
             <h2>Escolha sua<br />sensação.</h2>
             <p>
               Quatro latas, quatro estados de espírito. Todas sem açúcar
@@ -218,243 +167,205 @@
             </p>
           </div>
 
-          <div class="flavor-card reveal" data-flavor="pluma">
+          <nav class="flavor-tabs" aria-label="Sabores">
+            <a href="#sabor-pluma" style="--c: var(--pluma)"><span class="dot" aria-hidden="true"></span>Pluma</a>
+            <a href="#sabor-euforia" style="--c: var(--euforia)"><span class="dot" aria-hidden="true"></span>Euforia</a>
+            <a href="#sabor-destino" style="--c: var(--destino)"><span class="dot" aria-hidden="true"></span>Destino</a>
+            <a href="#sabor-harmonia" style="--c: var(--harmonia)"><span class="dot" aria-hidden="true"></span>Harmonia</a>
+          </nav>
+
+          <article class="flavor" id="sabor-pluma" data-flavor="pluma" data-ambient="#e8b23a,#f7d77c,#8a5200" aria-labelledby="nome-pluma">
             <div class="flavor-visual">
-              <div
-                class="halo"
-                style="
-                  background: radial-gradient(circle, #e8b23a, transparent 70%);
-                "
-              ></div>
-              <img
-                src="assets/img/lata-pluma.webp" width="347" height="623" loading="lazy" decoding="async"
-                alt="Lata Sensation Pluma"
-              />
+              <span class="flavor-halo" aria-hidden="true"></span>
+              <span class="flavor-ghost" aria-hidden="true">01</span>
+              <img class="flavor-can" src="assets/img/lata-pluma.webp" width="347" height="623" alt="Lata amarela da Sensation Pluma, 350 ml" loading="lazy" decoding="async" />
             </div>
-            <div>
-              <div class="flavor-num">
-                01 / Amarelo · camomila &amp; maracujá
-              </div>
-              <h3 class="flavor-name" style="color: var(--pluma)">Pluma</h3>
-              <div class="flavor-feel" style="color: var(--pluma)">
-                Tranquilidade sem sono
-              </div>
+            <div class="flavor-info">
+              <p class="flavor-num">01 · Amarelo</p>
+              <h3 class="flavor-name" id="nome-pluma">Pluma</h3>
+              <p class="flavor-feel">Tranquilidade sem sono</p>
               <p class="flavor-desc">
                 Para desacelerar sem apagar. Uma leveza que acalma a mente e
-                ainda deixa você presente — sem aquele peso de sonolência.
+                ainda deixa você presente, sem aquele peso de sonolência.
               </p>
-              <div class="flavor-tags">
-                <span class="tag">Sem açúcar refinado</span>
-                <span class="tag">Sem cafeína forte</span>
-                <span class="tag">Sem álcool</span>
-              </div>
+              <dl class="flavor-facts">
+                <div><dt>Ingredientes</dt><dd>Camomila e maracujá</dd></div>
+                <div><dt>Momento ideal</dt><dd>Fim de tarde e pausas no trabalho</dd></div>
+                <div><dt>Notas</dt><dd>Floral, cítrico suave</dd></div>
+              </dl>
+              <ul class="flavor-tags" aria-label="Características">
+                <li>Sem açúcar refinado</li><li>Sem cafeína forte</li><li>Sem álcool</li><li>Gás leve</li>
+              </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="flavor-card rev reveal" data-flavor="euforia">
+          <article class="flavor rev" id="sabor-euforia" data-flavor="euforia" data-ambient="#ef5c87,#ffb0c6,#7d1037" aria-labelledby="nome-euforia">
             <div class="flavor-visual">
-              <div
-                class="halo"
-                style="
-                  background: radial-gradient(circle, #ef5c87, transparent 70%);
-                "
-              ></div>
-              <img
-                src="assets/img/lata-euforia.webp" width="272" height="597" loading="lazy" decoding="async"
-                alt="Lata Sensation Euforia"
-              />
+              <span class="flavor-halo" aria-hidden="true"></span>
+              <span class="flavor-ghost" aria-hidden="true">02</span>
+              <img class="flavor-can" src="assets/img/lata-euforia.webp" width="272" height="597" alt="Lata rosa da Sensation Euforia, 350 ml" loading="lazy" decoding="async" />
             </div>
-            <div>
-              <div class="flavor-num">
-                02 / Rosa · gengibre &amp; frutas vermelhas
-              </div>
-              <h3 class="flavor-name" style="color: var(--euforia)">Euforia</h3>
-              <div class="flavor-feel" style="color: var(--euforia)">
-                Alegria e energia natural suave
-              </div>
+            <div class="flavor-info">
+              <p class="flavor-num">02 · Rosa</p>
+              <h3 class="flavor-name" id="nome-euforia">Euforia</h3>
+              <p class="flavor-feel">Alegria e energia natural suave</p>
               <p class="flavor-desc">
                 Um empurrão de bom humor. Energia que vem de forma suave, sem o
                 pico e a queda dos energéticos tradicionais.
               </p>
-              <div class="flavor-tags">
-                <span class="tag">Sem açúcar refinado</span>
-                <span class="tag">Sem cafeína forte</span>
-                <span class="tag">Sem álcool</span>
-              </div>
+              <dl class="flavor-facts">
+                <div><dt>Ingredientes</dt><dd>Gengibre e frutas vermelhas</dd></div>
+                <div><dt>Momento ideal</dt><dd>Manhã, antes do treino, encontro com amigos</dd></div>
+                <div><dt>Notas</dt><dd>Frutado, picância leve</dd></div>
+              </dl>
+              <ul class="flavor-tags" aria-label="Características">
+                <li>Sem açúcar refinado</li><li>Sem cafeína forte</li><li>Sem álcool</li><li>Gás leve</li>
+              </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="flavor-card reveal" data-flavor="destino">
+          <article class="flavor" id="sabor-destino" data-flavor="destino" data-ambient="#d93b2b,#ff7a3d,#5c0d06" aria-labelledby="nome-destino">
             <div class="flavor-visual">
-              <div
-                class="halo"
-                style="
-                  background: radial-gradient(circle, #d93b2b, transparent 70%);
-                "
-              ></div>
-              <img
-                src="assets/img/lata-destino.webp" width="271" height="627" loading="lazy" decoding="async"
-                alt="Lata Sensation Destino"
-              />
+              <span class="flavor-halo" aria-hidden="true"></span>
+              <span class="flavor-ghost" aria-hidden="true">03</span>
+              <img class="flavor-can" src="assets/img/lata-destino.webp" width="271" height="627" alt="Lata vermelha da Sensation Destino, 350 ml" loading="lazy" decoding="async" />
             </div>
-            <div>
-              <div class="flavor-num">
-                03 / Vermelho · cúrcuma, alecrim &amp; limão
-              </div>
-              <h3 class="flavor-name" style="color: var(--destino)">Destino</h3>
-              <div class="flavor-feel" style="color: var(--destino)">
-                Clareza mental e bom fluxo
-              </div>
+            <div class="flavor-info">
+              <p class="flavor-num">03 · Vermelho</p>
+              <h3 class="flavor-name" id="nome-destino">Destino</h3>
+              <p class="flavor-feel">Clareza mental e bom fluxo</p>
               <p class="flavor-desc">
                 Para os dias que pedem foco. Cabeça limpa, decisão rápida, sem
                 depender de estimulante pesado.
               </p>
-              <div class="flavor-tags">
-                <span class="tag">Sem açúcar refinado</span>
-                <span class="tag">Sem cafeína forte</span>
-                <span class="tag">Sem álcool</span>
-              </div>
+              <dl class="flavor-facts">
+                <div><dt>Ingredientes</dt><dd>Cúrcuma, alecrim e limão</dd></div>
+                <div><dt>Momento ideal</dt><dd>Estudo, reuniões e prazos apertados</dd></div>
+                <div><dt>Notas</dt><dd>Herbal, cítrico</dd></div>
+              </dl>
+              <ul class="flavor-tags" aria-label="Características">
+                <li>Sem açúcar refinado</li><li>Sem cafeína forte</li><li>Sem álcool</li><li>Gás leve</li>
+              </ul>
             </div>
-          </div>
+          </article>
 
-          <div class="flavor-card rev reveal" data-flavor="harmonia">
+          <article class="flavor rev" id="sabor-harmonia" data-flavor="harmonia" data-ambient="#c9e6c6,#5fae7a,#2f6b45" aria-labelledby="nome-harmonia">
             <div class="flavor-visual">
-              <div
-                class="halo"
-                style="
-                  background: radial-gradient(circle, #c9e6c6, transparent 70%);
-                "
-              ></div>
-              <img
-                src="assets/img/lata-harmonia.webp" width="270" height="669" loading="lazy" decoding="async"
-                alt="Lata Sensation Harmonia"
-              />
+              <span class="flavor-halo" aria-hidden="true"></span>
+              <span class="flavor-ghost" aria-hidden="true">04</span>
+              <img class="flavor-can" src="assets/img/lata-harmonia.webp" width="270" height="669" alt="Lata branca e verde da Sensation Harmonia, 350 ml" loading="lazy" decoding="async" />
             </div>
-            <div>
-              <div class="flavor-num">
-                04 / Verde &amp; branco · frutas vermelhas silvestres
-              </div>
-              <h3 class="flavor-name" style="color: var(--harmonia)">
-                Harmonia
-              </h3>
-              <div class="flavor-feel" style="color: var(--harmonia)">
-                Bem-estar completo
-              </div>
+            <div class="flavor-info">
+              <p class="flavor-num">04 · Verde e branco</p>
+              <h3 class="flavor-name" id="nome-harmonia">Harmonia</h3>
+              <p class="flavor-feel">Bem-estar completo</p>
               <p class="flavor-desc">
                 O equilíbrio entre tudo. Corpo e mente na mesma sintonia, num
                 gole leve e redondo.
               </p>
-              <div class="flavor-tags">
-                <span class="tag">Sem açúcar refinado</span>
-                <span class="tag">Sem cafeína forte</span>
-                <span class="tag">Sem álcool</span>
-              </div>
+              <dl class="flavor-facts">
+                <div><dt>Ingredientes</dt><dd>Frutas vermelhas silvestres</dd></div>
+                <div><dt>Momento ideal</dt><dd>Qualquer hora, do almoço ao fim de semana</dd></div>
+                <div><dt>Notas</dt><dd>Frutado, redondo</dd></div>
+              </dl>
+              <ul class="flavor-tags" aria-label="Características">
+                <li>Sem açúcar refinado</li><li>Sem cafeína forte</li><li>Sem álcool</li><li>Gás leve</li>
+              </ul>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
       <!-- MARQUEE -->
       <div class="marquee-wrap">
-        <div class="marquee" id="marquee">
-          <span>100% Natural</span><span>Ingredientes Brasileiros</span
-          ><span>Sem Açúcar Refinado</span><span>Sem Cafeína Forte</span
-          ><span>Sem Álcool</span><span>Gás Leve</span> <span>100% Natural</span
-          ><span>Ingredientes Brasileiros</span><span>Sem Açúcar Refinado</span
-          ><span>Sem Cafeína Forte</span><span>Sem Álcool</span
-          ><span>Gás Leve</span>
+        <p class="sr-only">100% natural, ingredientes brasileiros, sem açúcar refinado, sem cafeína forte, sem álcool, gás leve.</p>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-group">
+            <span>100% Natural</span><span>Ingredientes Brasileiros</span><span>Sem Açúcar Refinado</span><span>Sem Cafeína Forte</span><span>Sem Álcool</span><span>Gás Leve</span>
+          </div>
+          <div class="marquee-group">
+            <span>100% Natural</span><span>Ingredientes Brasileiros</span><span>Sem Açúcar Refinado</span><span>Sem Cafeína Forte</span><span>Sem Álcool</span><span>Gás Leve</span>
+          </div>
         </div>
       </div>
 
       <!-- MISSÃO / VISÃO / VALORES -->
-      <section id="missao">
+      <section id="missao" class="mission" data-ambient="#e8b23a,#ef5c87,#c9e6c6">
         <div class="wrap">
-          <div class="eyebrow" style="--accent-color: var(--cobalt)">
-            Para onde vamos
-          </div>
-          <h2 style="font-size: clamp(34px, 5vw, 58px); margin-bottom: 50px">
-            O que nos move.
-          </h2>
-          <div class="pillars reveal">
-            <div class="pillar">
+          <p class="eyebrow eyebrow--cobalt">Para onde vamos</p>
+          <h2 class="section-title reveal">O que nos move.</h2>
+          <div class="pillars">
+            <article class="pillar reveal">
+              <span class="pillar-num" aria-hidden="true">01</span>
               <h3>Missão</h3>
-              <p>
-                Proporcionar momentos de bem-estar mental através de bebidas
-                naturais, saborosas e funcionais.
-              </p>
-            </div>
-            <div class="pillar">
+              <p>Proporcionar momentos de bem-estar mental através de bebidas naturais, saborosas e funcionais.</p>
+            </article>
+            <article class="pillar reveal">
+              <span class="pillar-num" aria-hidden="true">02</span>
               <h3>Visão</h3>
-              <p>
-                Tornar-se referência em bebidas funcionais de bem-estar no
-                Brasil até 2030.
-              </p>
-            </div>
-            <div class="pillar">
+              <p>Tornar-se referência em bebidas funcionais de bem-estar no Brasil até 2030.</p>
+            </article>
+            <article class="pillar reveal">
+              <span class="pillar-num" aria-hidden="true">03</span>
               <h3>Valores</h3>
-              <p>
-                Naturalidade, inovação, saúde mental acessível, ingredientes
-                brasileiros e prazer sem culpa.
-              </p>
-            </div>
+              <ul class="values">
+                <li>Naturalidade</li><li>Inovação</li><li>Saúde mental acessível</li><li>Ingredientes brasileiros</li><li>Prazer sem culpa</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- SHOWCASE -->
-      <section class="showcase">
+      <section class="showcase" data-ambient="#9b4dff,#2e6bff,#aeea3c">
         <div class="wrap">
-          <div
-            class="eyebrow"
-            style="--accent-color: var(--lime); justify-content: center"
-          >
-            A linha Sensation
-          </div>
+          <p class="eyebrow eyebrow--lime eyebrow--center">A linha Sensation</p>
           <h2 class="reveal">Quatro sensações,<br />um só propósito.</h2>
           <p class="reveal">
-            Pluma, Euforia, Destino e Harmonia — cada lata pensada para um
-            estado de espírito diferente, todas com a mesma promessa: natural,
+            Pluma, Euforia, Destino e Harmonia: cada lata pensada para um
+            estado de espírito diferente, todas com a mesma promessa. Natural,
             leve e deliciosa.
           </p>
-          <div class="showcase-frame reveal">
+          <figure class="showcase-frame reveal">
             <img
-              src="assets/img/linha-completa-1536.webp" width="1536" height="1024" loading="lazy" decoding="async"
-              alt="As quatro latas Sensation: Pluma, Euforia, Destino e Harmonia"
+              src="assets/img/linha-completa-1536.webp"
+              srcset="assets/img/linha-completa-768.webp 768w, assets/img/linha-completa-1536.webp 1536w"
+              sizes="(max-width: 1240px) 92vw, 1176px"
+              width="1536"
+              height="1024"
+              alt="As quatro latas Sensation lado a lado: Pluma amarela com camomila e maracujá, Euforia rosa com gengibre, Destino vermelha com cúrcuma e alecrim, Harmonia branca com frutas vermelhas"
+              loading="lazy"
+              decoding="async"
             />
-          </div>
+          </figure>
         </div>
       </section>
 
       <!-- CTA -->
-      <section class="cta" id="contato">
-        <div class="cta-glow"></div>
+      <section class="cta" id="contato" data-ambient="#9b4dff,#aeea3c,#2e6bff">
         <div class="wrap">
           <h2 class="reveal">Sinta a<br />diferença.</h2>
           <p class="reveal">
             Bebida funcional de qualidade, feita para incentivar hábitos mais
-            saudáveis — com potencial para se destacar no mercado brasileiro.
+            saudáveis. Quer levar a Sensation para sua loja, evento ou empresa?
           </p>
-          <a class="btn btn-solid reveal" href="mailto:contato@sensation.com.br"
-            >Falar com a Sensation</a
-          >
+          <div class="cta-actions reveal">
+            <a class="btn btn-solid" href="mailto:contato@sensation.com.br?subject=Quero%20conhecer%20a%20Sensation">Falar com a Sensation <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <div class="wrap">
         <div class="foot-grid">
-          <span
-            class="logo-mask foot-logo"
-            role="img"
-            aria-label="Sensation"
-          ></span>
-          <div class="foot-links">
-            <a href="#projeto">O Projeto</a>
+          <span class="logo-mask foot-logo" role="img" aria-label="Sensation"></span>
+          <nav class="foot-links" aria-label="Rodapé">
+            <a href="#projeto">O projeto</a>
             <a href="#sensacoes">Sensações</a>
             <a href="#missao">Missão</a>
             <a href="#contato">Contato</a>
-          </div>
+          </nav>
         </div>
         <div class="foot-bottom">
           <span>© 2026 Sensation. Bebida funcional 100% natural.</span>
