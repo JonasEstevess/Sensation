@@ -1016,6 +1016,9 @@ body.header-shown .flavor-tabs {
   background: var(--c);
   color: var(--void);
 }
+.flavor-tabs a[href="#sabor-destino"][aria-current="true"] {
+  color: #fff;
+}
 .flavor-tabs a[aria-current="true"] .dot {
   background: var(--void);
 }
